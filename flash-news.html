@@ -107,20 +107,21 @@
     }
 
     /* =========================================
-       GRIGLIA BLOCCHI NOTIZIE FLASH
+       COLONNA BLOCCHI NOTIZIE FLASH (TUTTI UGUALI)
        ========================================= */
     .flash-grid {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: 1fr;
       gap: 1.25rem;
     }
 
     /* BLOCCO SINGOLA NOTIZIA FLASH (duplicabile) */
     .flash-card {
+      width: 100%;
       background-color: var(--bg-card);
       border: 1px solid var(--rule-light);
       border-top: 3px solid var(--rule-color);
-      padding: 1rem 1.1rem;
+      padding: 1rem 1.15rem;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -130,11 +131,6 @@
     /* Variante per notizie ad altissimo impatto */
     .flash-card--breaking {
       border-top: 3px solid var(--accent-red);
-    }
-
-    /* Variante a larghezza piena su desktop */
-    .flash-card--wide {
-      grid-column: 1 / -1;
     }
 
     .flash-meta {
@@ -158,19 +154,15 @@
 
     .flash-headline {
       margin: 0;
-      font-size: 1.3rem;
+      font-size: 1.5rem;
       font-weight: 700;
       line-height: 1.2;
       color: var(--ink-primary);
     }
 
-    .flash-card--wide .flash-headline {
-      font-size: 1.55rem;
-    }
-
     .flash-body {
       margin: 0;
-      font-size: 0.98rem;
+      font-size: 1rem;
       color: var(--ink-primary);
     }
 
@@ -213,17 +205,6 @@
       color: var(--accent-red);
       border-bottom-color: var(--accent-red);
     }
-
-    /* Responsive mobile */
-    @media (max-width: 680px) {
-      .flash-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .flash-card--wide {
-        grid-column: auto;
-      }
-    }
   </style>
 </head>
 <body>
@@ -232,11 +213,8 @@
 
     <!-- TESTATA -->
     <header class="masthead">
-      <div class="dateline">
-        <span>Edizione Flash</span>
-      </div>
       <h1 class="paper-title">The Daily Cugel</h1>
-      <p class="paper-tagline">Ex direttore: Angelo "Dal Taglio" Cutolo     Nuovo Direttore: Cugel "L'indiano" Tolo.</p>
+      <p class="paper-tagline">Ex direttore: Angelo "Dal Taglio" Cutolo, Nuovo Direttore: Cugel "L'indiano" Tolo.</p>
     </header>
 
     <!-- STRISCIA INIZIALE -->
@@ -254,15 +232,14 @@
       <article class="flash-card flash-card--breaking">
         <div>
           <div class="flash-meta">
-            <span class="flash-tag">Ultim'ora</span>
-            <time datetime="2026-11-28T21:30">21:30</time>
+            <span class="flash-tag">Cultura</span>
           </div>
-          <h2 class="flash-headline">Titolo breve e diretto della notizia flash</h2>
+          <h2 class="flash-headline">Israele e Salerno un legame secolare</h2>
         </div>
         <p class="flash-body">
-          Scrivi qui una notizia rapida, incisiva e sintetica in due o tre righe per andare subito al punto.
+          Domani si terrà un incontro culturale tra il rappresentate degli studenti ebraici dell'università di salerno, gelo cutolo, e il grande leader Bibi Netanyahu.
         </p>
-        <div class="flash-footer">Dispaccio #01</div>
+        <div class="flash-footer">Notizia Flash #01</div>
       </article>
       <!-- =====================================
            FINE BLOCCO NOTIZIA #1
@@ -272,52 +249,65 @@
       <article class="flash-card">
         <div>
           <div class="flash-meta">
-            <span class="flash-tag">Cronaca</span>
-            <time datetime="2026-11-28T20:45">20:45</time>
+            <span class="flash-tag">Politica</span>
           </div>
-          <h2 class="flash-headline">Secondo dispaccio lampo dalla redazione</h2>
+          <h2 class="flash-headline">Incontro tra leggende</h2>
         </div>
         <p class="flash-body">
-          Testo breve della seconda notizia flash. Puoi sostituire facilmente categoria, orario, titolo e corpo.
+          A breve l'incontro tra Donald Trump e il rappresentante italiano della Jeffrey Epstein association, Gelazzo Dal Taglio.
         </p>
-        <div class="flash-footer">Dispaccio #02</div>
+        <div class="flash-footer">Notizia Flash #02</div>
       </article>
 
-      <!-- BLOCCO NOTIZIA #3 -->
+
       <article class="flash-card">
         <div>
           <div class="flash-meta">
-            <span class="flash-tag">Cultura</span>
-            <time datetime="2026-11-28T19:15">19:15</time>
+            <span class="flash-tag">Cronaca</span>
           </div>
-          <h2 class="flash-headline">Terza notizia flash con taglio essenziale</h2>
+          <h2 class="flash-headline">Godo</h2>
         </div>
         <p class="flash-body">
-          Un breve aggiornamento per mantenere alto il ritmo di lettura tra un blocco e l'altro.
+           Trovato morto Angelo Cutolo.
         </p>
-        <div class="flash-footer">Dispaccio #03</div>
+        <div class="flash-footer">Notizia Flash #04</div>
       </article>
 
-      <!-- BLOCCO NOTIZIA #4 (LARGHEZZA PIENA: aggiungi "flash-card--wide") -->
-      <article class="flash-card flash-card--wide">
+
+      <article class="flash-card">
         <div>
           <div class="flash-meta">
-            <span class="flash-tag">Speciale Flash</span>
-            <time datetime="2026-11-28T18:00">18:00</time>
+            <span class="flash-tag">Notizie dal mondo</span>
           </div>
-          <h2 class="flash-headline">Notizia flash estesa su tutta la larghezza della colonna</h2>
+          <h2 class="flash-headline">La comicità pungente</h2>
         </div>
         <p class="flash-body">
-          Usa la classe <strong>flash-card--wide</strong> quando vuoi dare più respiro orizzontale a un dispaccio flash particolarmente importante.
+           Si è appena concluso lo spettacolo di stand up comedy dell' leader dei coloni israeliani in Cisgiordania Gel "Bibi" Cut.
         </p>
-        <div class="flash-footer">Dispaccio #04</div>
+        <div class="flash-footer">Notizia Flash #05</div>
       </article>
+
+      
+      <article class="flash-card">
+        <div>
+          <div class="flash-meta">
+            <span class="flash-tag">Geopolitica</span>
+          </div>
+          <h2 class="flash-headline">Presta libertà</h2>
+        </div>
+        <p class="flash-body">
+           È stato liberato un ostaggio di Hamas, Angelo "Il Nazareno" Cutolo potrà finalmente tornare dalla sua famiglia a Tel Aviv.
+        </p>
+        <div class="flash-footer">Notizia Flash #06</div>
+      </article>
+
+      
 
     </main>
 
     <!-- PIÈ DI PAGINA -->
     <footer class="paper-footer">
-      <span>The Daily Cugel — Flash Desk</span>
+      <span>Rest In Peace Gelazzo, keep changing the world from the other side</span>
       <a href="index.html" class="back-link">Torna alla pagina principale</a>
     </footer>
 
