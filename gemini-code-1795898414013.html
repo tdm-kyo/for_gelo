@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Daily Cugel — Flash News</title>
+  <style>
+    :root {
+      --bg-paper: #f4efe6;
+      --bg-card: #fbf8f3;
+      --ink-primary: #161616;
+      --ink-secondary: #4a4640;
+      --accent-red: #9e1b1b;
+      --rule-color: #222222;
+      --rule-light: #d3cbbd;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 1.5rem 1rem 3rem 1rem;
+      background-color: var(--bg-paper);
+      color: var(--ink-primary);
+      font-family: "Georgia", "Times New Roman", serif;
+      line-height: 1.45;
+    }
+
+    .newspaper {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    /* =========================================
+       TESTATA GIORNALE
+       ========================================= */
+    .masthead {
+      text-align: center;
+      border-top: 4px double var(--rule-color);
+      border-bottom: 3px solid var(--rule-color);
+      padding: 0.75rem 0.5rem 1rem 0.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .dateline {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-secondary);
+      border-bottom: 1px solid var(--rule-light);
+      padding-bottom: 0.45rem;
+      margin-bottom: 0.7rem;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .paper-title {
+      margin: 0;
+      font-size: clamp(2.2rem, 6vw, 4rem);
+      font-weight: 900;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      line-height: 1.05;
+    }
+
+    .paper-tagline {
+      margin: 0.45rem 0 0 0;
+      font-style: italic;
+      font-size: 0.98rem;
+      color: var(--ink-secondary);
+    }
+
+    /* =========================================
+       BARRA FLASH NEWS
+       ========================================= */
+    .flash-banner {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      background-color: var(--ink-primary);
+      color: #ffffff;
+      padding: 0.55rem 0.85rem;
+      margin-bottom: 1.75rem;
+      font-family: "Arial Narrow", Arial, sans-serif;
+      font-size: 0.85rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .flash-badge {
+      background-color: var(--accent-red);
+      color: #ffffff;
+      font-weight: 700;
+      padding: 0.2rem 0.5rem;
+      flex-shrink: 0;
+    }
+
+    .flash-banner-text {
+      font-weight: 600;
+    }
+
+    /* =========================================
+       GRIGLIA BLOCCHI NOTIZIE FLASH
+       ========================================= */
+    .flash-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.25rem;
+    }
+
+    /* BLOCCO SINGOLA NOTIZIA FLASH (duplicabile) */
+    .flash-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--rule-light);
+      border-top: 3px solid var(--rule-color);
+      padding: 1rem 1.1rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.65rem;
+    }
+
+    /* Variante per notizie ad altissimo impatto */
+    .flash-card--breaking {
+      border-top: 3px solid var(--accent-red);
+    }
+
+    /* Variante a larghezza piena su desktop */
+    .flash-card--wide {
+      grid-column: 1 / -1;
+    }
+
+    .flash-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: "Arial Narrow", Arial, sans-serif;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-secondary);
+      border-bottom: 1px solid var(--rule-light);
+      padding-bottom: 0.4rem;
+    }
+
+    .flash-tag {
+      color: var(--accent-red);
+    }
+
+    .flash-headline {
+      margin: 0;
+      font-size: 1.3rem;
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--ink-primary);
+    }
+
+    .flash-card--wide .flash-headline {
+      font-size: 1.55rem;
+    }
+
+    .flash-body {
+      margin: 0;
+      font-size: 0.98rem;
+      color: var(--ink-primary);
+    }
+
+    .flash-footer {
+      font-family: "Arial Narrow", Arial, sans-serif;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-secondary);
+      padding-top: 0.35rem;
+    }
+
+    /* =========================================
+       PIÈ DI PAGINA
+       ========================================= */
+    .paper-footer {
+      margin-top: 2.25rem;
+      padding-top: 0.85rem;
+      border-top: 2px solid var(--rule-color);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      font-family: "Arial Narrow", Arial, sans-serif;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-secondary);
+    }
+
+    .back-link {
+      color: var(--ink-primary);
+      font-weight: 700;
+      text-decoration: none;
+      border-bottom: 1px solid var(--ink-primary);
+    }
+
+    .back-link:hover {
+      color: var(--accent-red);
+      border-bottom-color: var(--accent-red);
+    }
+
+    /* Responsive mobile */
+    @media (max-width: 680px) {
+      .flash-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .flash-card--wide {
+        grid-column: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="newspaper">
+
+    <!-- TESTATA -->
+    <header class="masthead">
+      <div class="dateline">
+        <span>Edizione Flash</span>
+        <span>Sabato, 28 Novembre 2026</span>
+        <span>Dispacci Rapidi</span>
+      </div>
+      <h1 class="paper-title">The Daily Cugel</h1>
+      <p class="paper-tagline">Notizie lampo, aggiornamenti secchi e dispacci dall'ultima ora.</p>
+    </header>
+
+    <!-- STRISCIA INIZIALE -->
+    <div class="flash-banner">
+      <span class="flash-badge">Flash News</span>
+      <span class="flash-banner-text">Aggiornamenti brevi in tempo reale dalla redazione</span>
+    </div>
+
+    <!-- CONTENITORE BLOCCHI NOTIZIE FLASH -->
+    <main class="flash-grid" id="flash-news-grid">
+
+      <!-- =====================================
+           BLOCCO NOTIZIA #1 (COPIA DA QUI)
+           ===================================== -->
+      <article class="flash-card flash-card--breaking">
+        <div>
+          <div class="flash-meta">
+            <span class="flash-tag">Ultim'ora</span>
+            <time datetime="2026-11-28T21:30">21:30</time>
+          </div>
+          <h2 class="flash-headline">Titolo breve e diretto della notizia flash</h2>
+        </div>
+        <p class="flash-body">
+          Scrivi qui una notizia rapida, incisiva e sintetica in due o tre righe per andare subito al punto.
+        </p>
+        <div class="flash-footer">Dispaccio #01</div>
+      </article>
+      <!-- =====================================
+           FINE BLOCCO NOTIZIA #1
+           ===================================== -->
+
+      <!-- BLOCCO NOTIZIA #2 -->
+      <article class="flash-card">
+        <div>
+          <div class="flash-meta">
+            <span class="flash-tag">Cronaca</span>
+            <time datetime="2026-11-28T20:45">20:45</time>
+          </div>
+          <h2 class="flash-headline">Secondo dispaccio lampo dalla redazione</h2>
+        </div>
+        <p class="flash-body">
+          Testo breve della seconda notizia flash. Puoi sostituire facilmente categoria, orario, titolo e corpo.
+        </p>
+        <div class="flash-footer">Dispaccio #02</div>
+      </article>
+
+      <!-- BLOCCO NOTIZIA #3 -->
+      <article class="flash-card">
+        <div>
+          <div class="flash-meta">
+            <span class="flash-tag">Cultura</span>
+            <time datetime="2026-11-28T19:15">19:15</time>
+          </div>
+          <h2 class="flash-headline">Terza notizia flash con taglio essenziale</h2>
+        </div>
+        <p class="flash-body">
+          Un breve aggiornamento per mantenere alto il ritmo di lettura tra un blocco e l'altro.
+        </p>
+        <div class="flash-footer">Dispaccio #03</div>
+      </article>
+
+      <!-- BLOCCO NOTIZIA #4 (LARGHEZZA PIENA: aggiungi "flash-card--wide") -->
+      <article class="flash-card flash-card--wide">
+        <div>
+          <div class="flash-meta">
+            <span class="flash-tag">Speciale Flash</span>
+            <time datetime="2026-11-28T18:00">18:00</time>
+          </div>
+          <h2 class="flash-headline">Notizia flash estesa su tutta la larghezza della colonna</h2>
+        </div>
+        <p class="flash-body">
+          Usa la classe <strong>flash-card--wide</strong> quando vuoi dare più respiro orizzontale a un dispaccio flash particolarmente importante.
+        </p>
+        <div class="flash-footer">Dispaccio #04</div>
+      </article>
+
+    </main>
+
+    <!-- PIÈ DI PAGINA -->
+    <footer class="paper-footer">
+      <span>The Daily Cugel — Flash Desk</span>
+      <a href="index.html" class="back-link">Torna alla pagina principale</a>
+    </footer>
+
+  </div>
+
+</body>
+</html>
