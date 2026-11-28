@@ -10,9 +10,80 @@
       color: #e0e0e0;
       font-family: Arial, sans-serif;
       margin: 0;
-      padding: 2rem 1rem;
+      padding: 4.5rem 1rem 2rem 1rem;
       display: flex;
       justify-content: center;
+    }
+
+    /* Barra a tendina FLASH NEWS in alto */
+    .top-dropdown {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      background-color: #1a1a1a;
+      border-bottom: 1px solid #333333;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+    }
+
+    .dropdown-toggle {
+      width: 100%;
+      background-color: #b91c1c;
+      color: #ffffff;
+      border: none;
+      padding: 0.65rem 1rem;
+      font-size: 0.95rem;
+      font-weight: bold;
+      letter-spacing: 1px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      transition: background-color 0.2s ease;
+    }
+
+    .dropdown-toggle:hover {
+      background-color: #dc2626;
+    }
+
+    .dropdown-arrow {
+      font-size: 0.75rem;
+      transition: transform 0.25s ease;
+    }
+
+    .top-dropdown.open .dropdown-arrow {
+      transform: rotate(180deg);
+    }
+
+    .dropdown-panel {
+      display: none;
+      padding: 0.9rem 1rem;
+      text-align: center;
+      background-color: #1e1e1e;
+      border-top: 1px solid #333333;
+    }
+
+    .top-dropdown.open .dropdown-panel {
+      display: block;
+    }
+
+    .flash-link {
+      display: inline-block;
+      color: #ff6b6b;
+      font-weight: bold;
+      text-decoration: none;
+      font-size: 1rem;
+      padding: 0.35rem 0.75rem;
+      border: 1px solid #ff6b6b;
+      border-radius: 6px;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .flash-link:hover {
+      background-color: #ff6b6b;
+      color: #121212;
     }
 
     .container {
@@ -138,6 +209,17 @@
 </head>
 <body>
 
+  <!-- Menu a tendina in alto -->
+  <nav class="top-dropdown" id="flashDropdown" aria-label="Flash News">
+    <button type="button" class="dropdown-toggle" onclick="toggleDropdown()" aria-expanded="false" aria-controls="flashPanel">
+      <span>FLASH NEWS!!!</span>
+      <span class="dropdown-arrow">▼</span>
+    </button>
+    <div class="dropdown-panel" id="flashPanel">
+      <a href="flash-news.html" class="flash-link">FLASH NEWS!!!</a>
+    </div>
+  </nav>
+
   <div class="container">
     <h1>Smegmasum</h1>
     <p class="subtitle">Dedicated to my friend Gelo who is not among us anymore </p>
@@ -236,6 +318,15 @@
     </div>
 
   </div>
+
+  <script>
+    function toggleDropdown() {
+      const dropdown = document.getElementById('flashDropdown');
+      const button = dropdown.querySelector('.dropdown-toggle');
+      const isOpen = dropdown.classList.toggle('open');
+      button.setAttribute('aria-expanded', isOpen);
+    }
+  </script>
 
 </body>
 </html>
